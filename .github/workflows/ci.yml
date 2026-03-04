@@ -6,7 +6,7 @@ on:
     branches: [ main ]
 
 env:
-  BUNDLE_RUBYGEMS__PKG__GITHUB__COM: ${{ secrets.BUNDLE_GITHUB_TOKEN }}
+  BUNDLE_RUBYGEMS__PKG__GITHUB__COM: ${{ secrets.BUNDLE_RUBYGEMS__PKG__GITHUB__COM }}
 
 jobs:
   scan_ruby:
