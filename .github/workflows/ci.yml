@@ -6,7 +6,7 @@ on:
     branches: [ main ]
 
 env:
-  RUNNER_TOOL_CACHE: /tmp/hostedtoolcache
+  BUNDLE_RUBYGEMS__PKG__GITHUB__COM: ${{ secrets.BUNDLE_GITHUB_TOKEN }}
 
 jobs:
   scan_ruby:
@@ -21,15 +21,19 @@ jobs:
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
-        with:
-          bundler-cache: true
+
+      - name: Re-resolve fluyenta-ui from GitHub Packages
+        run: bundle lock --update fluyenta-ui
+
+      - name: Bundle install
+        run: bundle install --jobs 4
 
       - name: Scan for common Rails security vulnerabilities using static analysis
         run: bin/brakeman --no-pager
-      
+
       - name: Scan for known security vulnerabilities in gems used
         run: bin/bundler-audit
-      
+
   lint:
     runs-on: arc-runner-set
     env:
@@ -43,8 +47,12 @@ jobs:
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
-        with:
-          bundler-cache: true
+
+      - name: Re-resolve fluyenta-ui from GitHub Packages
+        run: bundle lock --update fluyenta-ui
+
+      - name: Bundle install
+        run: bundle install --jobs 4
 
       - name: Prepare RuboCop cache
         uses: actions/cache@v4
@@ -84,8 +92,12 @@ jobs:
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
-        with:
-          bundler-cache: true
+
+      - name: Re-resolve fluyenta-ui from GitHub Packages
+        run: bundle lock --update fluyenta-ui
+
+      - name: Bundle install
+        run: bundle install --jobs 4
 
       - name: Run tests
         env:
