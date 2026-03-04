@@ -16,6 +16,9 @@ jobs:
       - name: Prepare tool cache
         run: sudo mkdir -p /opt/hostedtoolcache && sudo chmod -R 777 /opt/hostedtoolcache
 
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y build-essential libpq-dev libyaml-dev
+
       - name: Checkout code
         uses: actions/checkout@v5
 
@@ -41,6 +44,9 @@ jobs:
     steps:
       - name: Prepare tool cache
         run: sudo mkdir -p /opt/hostedtoolcache && sudo chmod -R 777 /opt/hostedtoolcache
+
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y build-essential libpq-dev libyaml-dev
 
       - name: Checkout code
         uses: actions/checkout@v5
@@ -84,8 +90,8 @@ jobs:
       - name: Prepare tool cache
         run: sudo mkdir -p /opt/hostedtoolcache && sudo chmod -R 777 /opt/hostedtoolcache
 
-      - name: Install packages
-        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y libpq-dev
+      - name: Install build dependencies
+        run: sudo apt-get update && sudo apt-get install --no-install-recommends -y build-essential libpq-dev libyaml-dev
 
       - name: Checkout code
         uses: actions/checkout@v5
