@@ -64,6 +64,13 @@ Rails.application.routes.draw do
       end
       resources :maintenance_windows, except: [ :new, :edit ]
     end
+
+    # AI Assistant
+    resources :assistant, only: [:index, :show, :create] do
+      member do
+        post :message
+      end
+    end
   end
 
   namespace :api do

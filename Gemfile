@@ -72,6 +72,9 @@ else
 end
 gem "phlex-rails", "~> 2.0"
 
+# AI Assistant
+gem "anthropic", "~> 0.4"
+
 group :development, :test do
   gem "simplecov", require: false
   gem "simplecov-json", require: false
