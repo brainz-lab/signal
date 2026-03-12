@@ -62,7 +62,7 @@ gem "http", "~> 5.0"
 gem "rack-cors"
 
 # BrainzLab SDK
-gem "brainzlab", "~> 0.1.12"
+gem "fluyenta-ruby", "~> 0.1.16", require: "brainzlab"
 
 # BrainzLab UI - Unified design system with Phlex components
 if File.exist?(File.expand_path("../fluyenta-ui", __dir__))
