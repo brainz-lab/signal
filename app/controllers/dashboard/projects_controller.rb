@@ -108,7 +108,7 @@ module Dashboard
       if @project.update(project_params)
         redirect_to edit_dashboard_project_path(@project), notice: "Project updated successfully"
       else
-        render :edit
+        render :edit, status: :unprocessable_entity
       end
     end
 

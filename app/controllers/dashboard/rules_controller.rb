@@ -35,7 +35,7 @@ module Dashboard
       if @rule.save
         redirect_to dashboard_project_rule_path(@project, @rule), notice: "Rule created successfully"
       else
-        render :new
+        render :new, status: :unprocessable_entity
       end
     end
 
@@ -48,7 +48,7 @@ module Dashboard
       if @rule.update(processed_rule_params)
         redirect_to dashboard_project_rule_path(@project, @rule), notice: "Rule updated successfully"
       else
-        render :edit
+        render :edit, status: :unprocessable_entity
       end
     end
 

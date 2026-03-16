@@ -73,6 +73,15 @@ Rails.application.configure do
   # Only use :id for inspections in production.
   config.active_record.attributes_for_inspect = [ :id ]
 
+  # Active Record Encryption keys for production
+  # Derives stable keys from SECRET_KEY_BASE so no extra env vars are needed.
+  # Override with explicit env vars if rotating keys independently.
+  secret = ENV["SECRET_KEY_BASE"] || ENV["RAILS_MASTER_KEY"] || "fallback"
+  key_gen = ActiveSupport::KeyGenerator.new(secret, iterations: 1000)
+  config.active_record.encryption.primary_key = ENV["ACTIVE_RECORD_ENCRYPTION_PRIMARY_KEY"] || key_gen.generate_key("active_record_encryption.primary_key", 32).unpack1("H*")
+  config.active_record.encryption.deterministic_key = ENV["ACTIVE_RECORD_ENCRYPTION_DETERMINISTIC_KEY"] || key_gen.generate_key("active_record_encryption.deterministic_key", 32).unpack1("H*")
+  config.active_record.encryption.key_derivation_salt = ENV["ACTIVE_RECORD_ENCRYPTION_KEY_DERIVATION_SALT"] || key_gen.generate_key("active_record_encryption.key_derivation_salt", 32).unpack1("H*")
+
   # Enable DNS rebinding protection and other `Host` header attacks.
   # config.hosts = [
   #   "example.com",     # Allow requests from example.com

@@ -30,7 +30,7 @@ module Dashboard
       if @channel.save
         redirect_to dashboard_project_channel_path(@project, @channel), notice: "Channel created successfully"
       else
-        render :new
+        render :new, status: :unprocessable_entity
       end
     end
 
@@ -43,7 +43,7 @@ module Dashboard
       if @channel.update(channel_params)
         redirect_to dashboard_project_channel_path(@project, @channel), notice: "Channel updated successfully"
       else
-        render :edit
+        render :edit, status: :unprocessable_entity
       end
     end
 
